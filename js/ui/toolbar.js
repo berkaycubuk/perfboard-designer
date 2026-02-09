@@ -34,12 +34,41 @@ export class Toolbar {
     }
 
     onNew() {
-        if (confirm('Create a new board? Any unsaved changes will be lost.')) {
-            this.app.board.clear();
-            this.app.history.clear();
-            this.updateUndoRedoButtons();
-            this.app.render();
+        if (!confirm('Create a new board? Any unsaved changes will be lost.')) {
+            return;
         }
+
+        // Ask for board dimensions
+        const colsInput = prompt('Enter number of columns (width):', this.app.board.cols);
+        if (colsInput === null) return; // User cancelled
+
+        const rowsInput = prompt('Enter number of rows (height):', this.app.board.rows);
+        if (rowsInput === null) return; // User cancelled
+
+        // Parse and validate input
+        const cols = parseInt(colsInput);
+        const rows = parseInt(rowsInput);
+
+        if (isNaN(cols) || isNaN(rows) || cols < 10 || rows < 10 || cols > 200 || rows > 200) {
+            alert('Invalid board size. Please enter numbers between 10 and 200.');
+            return;
+        }
+
+        // Create new board with specified size
+        this.app.board.cols = cols;
+        this.app.board.rows = rows;
+        this.app.board.clear();
+        this.app.board.name = 'Untitled';
+        this.app.history.clear();
+
+        // Reset camera to fit new board
+        this.app.camera.fitBoard(cols, rows);
+
+        // Clear any selections
+        this.app.renderer.clearSelection();
+
+        this.updateUndoRedoButtons();
+        this.app.render();
     }
 
     onOpen() {

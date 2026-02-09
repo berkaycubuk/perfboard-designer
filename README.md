@@ -7,6 +7,7 @@ A web-based perfboard designer for quick circuit layout planning. Design circuit
 - **Component Library**: Resistors, capacitors, LEDs, ICs (DIP-8/14/16/20/28), connectors, and more
 - **Interactive Tools**: Select, place, wire, and delete tools with keyboard shortcuts
 - **Drawing Wires**: Multi-point wire routing with color selection
+- **Customizable Board Size**: Create new boards with custom dimensions (10-200 columns/rows)
 - **Undo/Redo**: Full history support with Ctrl+Z/Ctrl+Y
 - **Pan & Zoom**: Navigate large boards easily with mouse controls
 - **Save/Load**: Auto-save to localStorage + JSON file export/import
@@ -81,7 +82,12 @@ Then open your browser to: `http://localhost:8000`
 
 ## Board Size
 
-Default: 60 columns × 40 rows (configurable in code)
+Default: 60 columns × 40 rows
+
+When creating a new board (File → New), you can specify custom dimensions:
+- Minimum: 10 × 10
+- Maximum: 200 × 200
+- Saved designs remember their custom size
 
 ## File Format
 

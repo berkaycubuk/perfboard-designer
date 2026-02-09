@@ -265,18 +265,22 @@ export class Renderer {
         ctx.fillRect(topLeft.x, topLeft.y, width, height);
         ctx.strokeRect(topLeft.x, topLeft.y, width, height);
 
-        // Draw notch to indicate pin 1 orientation
-        const notchSize = Math.min(width, height) * 0.15;
+        // Draw small notch at top center to indicate pin 1 orientation
+        const notchRadius = Math.min(width, height) * 0.08;
 
-        // Find pin 1 position to determine notch location
+        // Find pin 1 to determine which edge gets the notch
         const pin1 = pins[0];
         const pin1Screen = this.camera.worldToScreen(pin1.col, pin1.row);
 
+        // Calculate notch position (top center of the chip, above pin 1 side)
+        const notchX = topLeft.x + width * 0.35;
+        const notchY = topLeft.y;
+
+        // Draw a small semicircular notch
         ctx.fillStyle = '#FFFFFF';
         ctx.beginPath();
-        ctx.arc(pin1Screen.x, pin1Screen.y - cellSize * 0.5, notchSize, 0, Math.PI * 2);
+        ctx.arc(notchX, notchY, notchRadius, 0, Math.PI, false);
         ctx.fill();
-        ctx.stroke();
     }
 
     drawPreview() {
