@@ -105,8 +105,18 @@ export class Renderer {
         for (const point of wire.points) {
             const screen = this.camera.worldToScreen(point.col, point.row);
             ctx.beginPath();
-            ctx.arc(screen.x, screen.y, 3, 0, Math.PI * 2);
+
+            // Make points larger and more visible when selected
+            const pointRadius = selected ? 5 : 3;
+            ctx.arc(screen.x, screen.y, pointRadius, 0, Math.PI * 2);
             ctx.fill();
+
+            // Add white outline to selected wire points for better visibility
+            if (selected) {
+                ctx.strokeStyle = '#FFFFFF';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            }
         }
     }
 

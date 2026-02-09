@@ -504,6 +504,41 @@ export const componentDefinitions = [
         },
         color: '#228B22'
     },
+    {
+        id: 'screw-terminal-4',
+        name: 'Screw Terminal 4-pin',
+        category: 'Connectors',
+        pins: [
+            { col: 0, row: 0, label: '1' },
+            { col: 2, row: 0, label: '2' },
+            { col: 4, row: 0, label: '3' },
+            { col: 6, row: 0, label: '4' }
+        ],
+        body: {
+            type: 'rect',
+            width: 6,
+            height: 1
+        },
+        color: '#228B22'
+    },
+    {
+        id: 'screw-terminal-5',
+        name: 'Screw Terminal 5-pin',
+        category: 'Connectors',
+        pins: [
+            { col: 0, row: 0, label: '1' },
+            { col: 2, row: 0, label: '2' },
+            { col: 4, row: 0, label: '3' },
+            { col: 6, row: 0, label: '4' },
+            { col: 8, row: 0, label: '5' }
+        ],
+        body: {
+            type: 'rect',
+            width: 8,
+            height: 1
+        },
+        color: '#228B22'
+    },
 
     // ===== MISC =====
     {

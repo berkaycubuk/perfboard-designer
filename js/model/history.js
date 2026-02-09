@@ -190,3 +190,26 @@ export class RemoveWireCommand extends Command {
         this.board.addWire(this.wire);
     }
 }
+
+// Move wire point command
+export class MoveWirePointCommand extends Command {
+    constructor(wire, pointIndex, oldCol, oldRow, newCol, newRow) {
+        super();
+        this.wire = wire;
+        this.pointIndex = pointIndex;
+        this.oldCol = oldCol;
+        this.oldRow = oldRow;
+        this.newCol = newCol;
+        this.newRow = newRow;
+    }
+
+    execute() {
+        this.wire.points[this.pointIndex].col = this.newCol;
+        this.wire.points[this.pointIndex].row = this.newRow;
+    }
+
+    undo() {
+        this.wire.points[this.pointIndex].col = this.oldCol;
+        this.wire.points[this.pointIndex].row = this.oldRow;
+    }
+}

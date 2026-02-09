@@ -12,6 +12,12 @@ export class SelectTool extends Tool {
         this.dragStartRow = 0;
         this.componentStartCol = 0;
         this.componentStartRow = 0;
+
+        // Wire point editing
+        this.isDraggingWirePoint = false;
+        this.draggingPointIndex = -1;
+        this.wirePointStartCol = 0;
+        this.wirePointStartRow = 0;
     }
 
     activate() {
@@ -24,6 +30,18 @@ export class SelectTool extends Tool {
 
     onMouseDown(e, worldPos, gridPos) {
         if (!this.isValidGridPos(gridPos)) return;
+
+        // Check if clicking on a wire point (if a wire is already selected)
+        if (this.selectedWire) {
+            const pointIndex = this.findWirePointAt(this.selectedWire, gridPos);
+            if (pointIndex !== -1) {
+                this.isDraggingWirePoint = true;
+                this.draggingPointIndex = pointIndex;
+                this.wirePointStartCol = this.selectedWire.points[pointIndex].col;
+                this.wirePointStartRow = this.selectedWire.points[pointIndex].row;
+                return;
+            }
+        }
 
         // Find component or wire at position
         const component = this.findComponentAt(gridPos);
@@ -44,7 +62,12 @@ export class SelectTool extends Tool {
     }
 
     onMouseMove(e, worldPos, gridPos) {
-        if (this.isDragging && this.selectedComponent && this.isValidGridPos(gridPos)) {
+        if (this.isDraggingWirePoint && this.selectedWire && this.isValidGridPos(gridPos)) {
+            // Update wire point position while dragging
+            this.selectedWire.points[this.draggingPointIndex].col = gridPos.col;
+            this.selectedWire.points[this.draggingPointIndex].row = gridPos.row;
+            this.app.canvas.style.cursor = 'grabbing';
+        } else if (this.isDragging && this.selectedComponent && this.isValidGridPos(gridPos)) {
             const deltaCol = gridPos.col - this.dragStartCol;
             const deltaRow = gridPos.row - this.dragStartRow;
 
@@ -52,10 +75,19 @@ export class SelectTool extends Tool {
             this.selectedComponent.row = this.componentStartRow + deltaRow;
 
             this.app.canvas.style.cursor = 'grabbing';
-        } else if (!this.isDragging) {
+        } else if (!this.isDragging && !this.isDraggingWirePoint) {
             // Update cursor based on hover
             const component = this.findComponentAt(gridPos);
             const wire = this.findWireAt(gridPos);
+
+            // Check if hovering over a wire point
+            if (this.selectedWire) {
+                const pointIndex = this.findWirePointAt(this.selectedWire, gridPos);
+                if (pointIndex !== -1) {
+                    this.app.canvas.style.cursor = 'move';
+                    return;
+                }
+            }
 
             if (component || wire) {
                 this.app.canvas.style.cursor = 'pointer';
@@ -66,7 +98,36 @@ export class SelectTool extends Tool {
     }
 
     onMouseUp(e, worldPos, gridPos) {
-        if (this.isDragging && this.selectedComponent) {
+        if (this.isDraggingWirePoint && this.selectedWire) {
+            const currentCol = this.selectedWire.points[this.draggingPointIndex].col;
+            const currentRow = this.selectedWire.points[this.draggingPointIndex].row;
+
+            // Only create command if point actually moved
+            if (currentCol !== this.wirePointStartCol || currentRow !== this.wirePointStartRow) {
+                // Import the command dynamically
+                import('../../model/history.js').then(module => {
+                    const command = new module.MoveWirePointCommand(
+                        this.selectedWire,
+                        this.draggingPointIndex,
+                        this.wirePointStartCol,
+                        this.wirePointStartRow,
+                        currentCol,
+                        currentRow
+                    );
+
+                    // Undo the move first, then execute through history
+                    this.selectedWire.points[this.draggingPointIndex].col = this.wirePointStartCol;
+                    this.selectedWire.points[this.draggingPointIndex].row = this.wirePointStartRow;
+
+                    this.app.history.execute(command);
+                    this.app.render();
+                });
+            }
+
+            this.isDraggingWirePoint = false;
+            this.draggingPointIndex = -1;
+            this.app.canvas.style.cursor = 'pointer';
+        } else if (this.isDragging && this.selectedComponent) {
             const deltaCol = this.selectedComponent.col - this.componentStartCol;
             const deltaRow = this.selectedComponent.row - this.componentStartRow;
 
@@ -141,6 +202,8 @@ export class SelectTool extends Tool {
         this.selectedComponent = null;
         this.selectedWire = null;
         this.isDragging = false;
+        this.isDraggingWirePoint = false;
+        this.draggingPointIndex = -1;
         this.app.renderer.clearSelection();
         this.app.updatePropertiesPanel(null);
     }
@@ -165,6 +228,17 @@ export class SelectTool extends Tool {
             }
         }
         return null;
+    }
+
+    findWirePointAt(wire, gridPos) {
+        // Check if clicking exactly on a wire point
+        for (let i = 0; i < wire.points.length; i++) {
+            const point = wire.points[i];
+            if (point.col === gridPos.col && point.row === gridPos.row) {
+                return i;
+            }
+        }
+        return -1;
     }
 
     getSelectedComponent() {

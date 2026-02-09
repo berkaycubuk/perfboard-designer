@@ -58,8 +58,10 @@ Then open your browser to: `http://localhost:8000`
 **Select Tool (S):**
 - Click to select components or wires
 - Drag selected components to move them
+- Drag wire points to reposition them (when wire is selected)
 - Edit properties in the right sidebar
 - Press `R` to rotate selected component
+- Press `Delete/Backspace` to remove selected item
 
 **Place Tool (P):**
 - Click a component in the library sidebar to activate place mode
