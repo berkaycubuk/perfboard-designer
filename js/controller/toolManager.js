@@ -77,8 +77,8 @@ export class ToolManager {
 
         // Mouse events
         canvas.addEventListener('mousedown', (e) => {
-            // Skip if panning (middle mouse or shift+left)
-            if (e.button === 1 || (e.button === 0 && e.shiftKey)) {
+            // Skip if panning (middle mouse, right mouse, or shift+left)
+            if (e.button === 1 || e.button === 2 || (e.button === 0 && e.shiftKey)) {
                 return;
             }
 
@@ -114,7 +114,7 @@ export class ToolManager {
 
         canvas.addEventListener('click', (e) => {
             // Skip if it was a pan operation
-            if (e.button === 1 || e.shiftKey) {
+            if (e.button === 1 || e.button === 2 || e.shiftKey) {
                 return;
             }
 

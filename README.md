@@ -49,7 +49,7 @@ Then open your browser to: `http://localhost:8000`
 - `Ctrl+E` - Export to PNG
 
 **Navigation:**
-- `Middle mouse drag` or `Shift+Left mouse drag` - Pan view
+- `Right mouse drag`, `Middle mouse drag`, or `Shift+Left mouse drag` - Pan view
 - `Mouse wheel` - Zoom in/out
 
 ### Using the Tools
@@ -70,7 +70,7 @@ Then open your browser to: `http://localhost:8000`
 **Wire Tool (W):**
 - Click to start a wire at a hole
 - Click additional holes to add points
-- Press `Enter` or double-click to finish
+- Click the same hole twice, click the starting hole, or press `Enter` to finish
 - Press `Backspace` to remove last point
 - Press `Escape` to cancel
 - Select wire color from the status bar dropdown

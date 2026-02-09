@@ -1,6 +1,6 @@
 import { Board } from './model/board.js';
 import { Component } from './model/component.js';
-import { History } from './model/history.js';
+import { History, RemoveComponentCommand, RemoveWireCommand } from './model/history.js';
 import { Camera } from './view/camera.js';
 import { Renderer } from './view/renderer.js';
 import { ComponentLibrary } from './components/library.js';
@@ -100,14 +100,19 @@ class App {
 
         // Mouse down
         this.canvas.addEventListener('mousedown', (e) => {
-            if (e.button === 1 || (e.button === 0 && e.shiftKey)) {
-                // Middle mouse or Shift+Left mouse = Pan
+            if (e.button === 1 || e.button === 2 || (e.button === 0 && e.shiftKey)) {
+                // Middle mouse, Right mouse, or Shift+Left mouse = Pan
                 isPanning = true;
                 lastMouseX = e.clientX;
                 lastMouseY = e.clientY;
                 this.canvas.style.cursor = 'grabbing';
                 e.preventDefault();
             }
+        });
+
+        // Prevent context menu on right-click
+        this.canvas.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
         });
 
         // Mouse move
@@ -243,6 +248,16 @@ class App {
 
     exportToPNG() {
         this.exporter.exportToPNG();
+    }
+
+    deleteComponent(component) {
+        const command = new RemoveComponentCommand(this.board, component);
+        this.history.execute(command);
+    }
+
+    deleteWire(wire) {
+        const command = new RemoveWireCommand(this.board, wire);
+        this.history.execute(command);
     }
 
     addTestComponents() {

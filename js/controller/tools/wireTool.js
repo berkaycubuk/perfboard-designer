@@ -41,8 +41,25 @@ export class WireTool extends Tool {
             // Start drawing a new wire
             this.startDrawing(gridPos);
         } else {
-            // Add point to current wire
-            this.addPoint(gridPos);
+            // Check if clicking the starting point to close the wire
+            const startPoint = this.currentWire.points[0];
+            if (startPoint.col === gridPos.col && startPoint.row === gridPos.row && this.currentWire.points.length > 2) {
+                // Clicking start point finishes the wire
+                this.finishDrawing();
+            } else {
+                // Check if clicking near the last placed point (finish wire)
+                // The preview point is at the end, so check second-to-last
+                if (this.currentWire.points.length >= 2) {
+                    const secondLast = this.currentWire.points[this.currentWire.points.length - 2];
+                    if (secondLast.col === gridPos.col && secondLast.row === gridPos.row) {
+                        // Clicking same point again finishes the wire
+                        this.finishDrawing();
+                        return;
+                    }
+                }
+                // Add point to current wire
+                this.addPoint(gridPos);
+            }
         }
     }
 
@@ -104,13 +121,6 @@ export class WireTool extends Tool {
 
     addPoint(gridPos) {
         if (!this.currentWire) return;
-
-        const lastPoint = this.currentWire.points[this.currentWire.points.length - 1];
-
-        // Don't add duplicate points
-        if (lastPoint.col === gridPos.col && lastPoint.row === gridPos.row) {
-            return;
-        }
 
         this.currentWire.addPoint(gridPos.col, gridPos.row);
     }
