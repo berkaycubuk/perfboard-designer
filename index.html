@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfboard Designer</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Toolbar -->
+        <div id="toolbar">
+            <button id="btn-new" title="New Board">New</button>
+            <button id="btn-open" title="Open">Open</button>
+            <button id="btn-save" title="Save (Ctrl+S)">Save</button>
+            <button id="btn-export" title="Export PNG (Ctrl+E)">Export PNG</button>
+            <span class="separator"></span>
+            <button id="btn-undo" title="Undo (Ctrl+Z)">Undo</button>
+            <button id="btn-redo" title="Redo (Ctrl+Y)">Redo</button>
+        </div>
+
+        <div id="main-content">
+            <!-- Sidebar -->
+            <div id="sidebar">
+                <div id="library-panel">
+                    <h3>Component Library</h3>
+                    <div id="library-content"></div>
+                </div>
+                <div id="properties-panel">
+                    <h3>Properties</h3>
+                    <div id="properties-content">
+                        <p class="no-selection">No component selected</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Canvas area -->
+            <div id="canvas-container">
+                <canvas id="canvas"></canvas>
+            </div>
+        </div>
+
+        <!-- Status bar -->
+        <div id="status-bar">
+            <div id="tool-buttons">
+                <button class="tool-btn active" data-tool="select" title="Select (S)">Select</button>
+                <button class="tool-btn" data-tool="place" title="Place (P)">Place</button>
+                <button class="tool-btn" data-tool="wire" title="Wire (W)">Wire</button>
+                <button class="tool-btn" data-tool="delete" title="Delete (D)">Delete</button>
+            </div>
+            <div id="wire-color-selector" style="display: none;">
+                <label style="font-size: 12px; margin-right: 8px;">Wire Color:</label>
+                <select id="wire-color" style="padding: 2px 4px; font-size: 12px;">
+                </select>
+            </div>
+            <div id="status-info">
+                <span id="cursor-pos">Position: -</span>
+                <span class="separator">|</span>
+                <span id="zoom-level">Zoom: 100%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden file input for opening files -->
+    <input type="file" id="file-input" accept=".perfboard.json" style="display: none;">
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
