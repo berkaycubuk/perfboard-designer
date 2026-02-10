@@ -15,6 +15,7 @@ import { Sidebar } from './ui/sidebar.js';
 import { StatusBar } from './ui/statusBar.js';
 import { Storage } from './io/storage.js';
 import { Exporter } from './io/export.js';
+import { Modal } from './ui/modal.js';
 
 class App {
     constructor() {
@@ -225,7 +226,7 @@ class App {
                 console.log('File loaded successfully');
             } catch (err) {
                 console.error('Failed to load file:', err);
-                alert('Failed to load file: ' + err.message);
+                Modal.alert('Failed to load file: ' + err.message, 'Error Loading File');
             }
 
             // Clear the input so the same file can be loaded again

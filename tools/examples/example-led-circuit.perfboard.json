@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "name": "LED Circuit Example",
+  "cols": 30,
+  "rows": 20,
+  "components": [
+    {
+      "id": "component-1",
+      "typeId": "led",
+      "col": 10,
+      "row": 5,
+      "rotation": 0,
+      "label": "LED1",
+      "value": "Red LED"
+    },
+    {
+      "id": "component-2",
+      "typeId": "resistor",
+      "col": 10,
+      "row": 10,
+      "rotation": 90,
+      "label": "R1",
+      "value": "220Ω"
+    },
+    {
+      "id": "component-3",
+      "typeId": "button",
+      "col": 15,
+      "row": 8,
+      "rotation": 0,
+      "label": "SW1",
+      "value": ""
+    }
+  ],
+  "wires": [
+    {
+      "id": "wire-1",
+      "points": [
+        {
+          "col": 2,
+          "row": 0
+        },
+        {
+          "col": 2,
+          "row": 19
+        }
+      ],
+      "color": "#FF0000"
+    },
+    {
+      "id": "wire-2",
+      "points": [
+        {
+          "col": 27,
+          "row": 0
+        },
+        {
+          "col": 27,
+          "row": 19
+        }
+      ],
+      "color": "#000000"
+    },
+    {
+      "id": "wire-3",
+      "points": [
+        {
+          "col": 11,
+          "row": 5
+        },
+        {
+          "col": 10,
+          "row": 5
+        },
+        {
+          "col": 10,
+          "row": 10
+        }
+      ],
+      "color": "#0000FF"
+    },
+    {
+      "id": "wire-4",
+      "points": [
+        {
+          "col": 10,
+          "row": 13
+        },
+        {
+          "col": 27,
+          "row": 13
+        }
+      ],
+      "color": "#000000"
+    },
+    {
+      "id": "wire-5",
+      "points": [
+        {
+          "col": 10,
+          "row": 5
+        },
+        {
+          "col": 15,
+          "row": 5
+        },
+        {
+          "col": 15,
+          "row": 8
+        }
+      ],
+      "color": "#FF0000"
+    },
+    {
+      "id": "wire-6",
+      "points": [
+        {
+          "col": 16,
+          "row": 8
+        },
+        {
+          "col": 2,
+          "row": 8
+        }
+      ],
+      "color": "#FF0000"
+    }
+  ]
+}

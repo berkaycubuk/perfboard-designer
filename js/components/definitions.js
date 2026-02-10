@@ -540,6 +540,65 @@ export const componentDefinitions = [
         color: '#228B22'
     },
 
+    // ===== DEVELOPMENT BOARDS =====
+    {
+        id: 'esp32-s3-devkitc',
+        name: 'ESP32-S3-DevKitC-1',
+        category: 'Development Boards',
+        pins: [
+            // Left side (top to bottom)
+            { col: 0, row: 0, label: '3V3' },
+            { col: 0, row: 1, label: '3V3' },
+            { col: 0, row: 2, label: 'RST' },
+            { col: 0, row: 3, label: 'GPIO4' },
+            { col: 0, row: 4, label: 'GPIO5' },
+            { col: 0, row: 5, label: 'GPIO6' },
+            { col: 0, row: 6, label: 'GPIO7' },
+            { col: 0, row: 7, label: 'GPIO15' },
+            { col: 0, row: 8, label: 'GPIO16' },
+            { col: 0, row: 9, label: 'GPIO17' },
+            { col: 0, row: 10, label: 'GPIO18' },
+            { col: 0, row: 11, label: 'GPIO8' },
+            { col: 0, row: 12, label: 'GPIO3' },
+            { col: 0, row: 13, label: 'GPIO46' },
+            { col: 0, row: 14, label: 'GPIO9' },
+            { col: 0, row: 15, label: 'GPIO10' },
+            { col: 0, row: 16, label: 'GPIO11' },
+            { col: 0, row: 17, label: 'GPIO12' },
+            { col: 0, row: 18, label: 'GPIO13' },
+            { col: 0, row: 19, label: 'GPIO14' },
+            { col: 0, row: 20, label: '5V0' },
+            { col: 0, row: 21, label: 'GND' },
+            // Right side (top to bottom)
+            { col: 5, row: 0, label: 'GND' },
+            { col: 5, row: 1, label: 'GPIO43' },
+            { col: 5, row: 2, label: 'GPIO44' },
+            { col: 5, row: 3, label: 'GPIO42' },
+            { col: 5, row: 4, label: 'GPIO41' },
+            { col: 5, row: 5, label: 'GPIO40' },
+            { col: 5, row: 6, label: 'GPIO39' },
+            { col: 5, row: 7, label: 'GPIO38' },
+            { col: 5, row: 8, label: 'GPIO37' },
+            { col: 5, row: 9, label: 'GPIO36' },
+            { col: 5, row: 10, label: 'GPIO35' },
+            { col: 5, row: 11, label: 'GPIO0' },
+            { col: 5, row: 12, label: 'GPIO45' },
+            { col: 5, row: 13, label: 'GPIO48' },
+            { col: 5, row: 14, label: 'GPIO47' },
+            { col: 5, row: 15, label: 'GPIO21' },
+            { col: 5, row: 16, label: 'GPIO20' },
+            { col: 5, row: 17, label: 'GPIO19' },
+            { col: 5, row: 18, label: 'GND' },
+            { col: 5, row: 19, label: 'GND' }
+        ],
+        body: {
+            type: 'dip',
+            width: 5,
+            height: 21
+        },
+        color: '#2C3E50'
+    },
+
     // ===== MISC =====
     {
         id: 'potentiometer',

@@ -1,3 +1,6 @@
+import { Modal } from './modal.js';
+import { NewBoardDialog } from './newBoardDialog.js';
+
 export class Toolbar {
     constructor(app) {
         this.app = app;
@@ -33,26 +36,16 @@ export class Toolbar {
         });
     }
 
-    onNew() {
-        if (!confirm('Create a new board? Any unsaved changes will be lost.')) {
+    async onNew() {
+        // Show the new board dialog
+        const result = await NewBoardDialog.show(this.app.board.cols, this.app.board.rows);
+
+        // User cancelled
+        if (!result) {
             return;
         }
 
-        // Ask for board dimensions
-        const colsInput = prompt('Enter number of columns (width):', this.app.board.cols);
-        if (colsInput === null) return; // User cancelled
-
-        const rowsInput = prompt('Enter number of rows (height):', this.app.board.rows);
-        if (rowsInput === null) return; // User cancelled
-
-        // Parse and validate input
-        const cols = parseInt(colsInput);
-        const rows = parseInt(rowsInput);
-
-        if (isNaN(cols) || isNaN(rows) || cols < 10 || rows < 10 || cols > 200 || rows > 200) {
-            alert('Invalid board size. Please enter numbers between 10 and 200.');
-            return;
-        }
+        const { cols, rows } = result;
 
         // Create new board with specified size
         this.app.board.cols = cols;

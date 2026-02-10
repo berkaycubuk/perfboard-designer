@@ -17,6 +17,36 @@ export class Renderer {
         this.currentWire = null;
     }
 
+    /**
+     * Calculate the relative luminance of a color
+     * Returns a value between 0 (darkest) and 1 (lightest)
+     */
+    getLuminance(color) {
+        // Parse hex color
+        const hex = color.replace('#', '');
+        const r = parseInt(hex.substr(0, 2), 16) / 255;
+        const g = parseInt(hex.substr(2, 2), 16) / 255;
+        const b = parseInt(hex.substr(4, 2), 16) / 255;
+
+        // Apply sRGB gamma correction
+        const rsRGB = r <= 0.03928 ? r / 12.92 : Math.pow((r + 0.055) / 1.055, 2.4);
+        const gsRGB = g <= 0.03928 ? g / 12.92 : Math.pow((g + 0.055) / 1.055, 2.4);
+        const bsRGB = b <= 0.03928 ? b / 12.92 : Math.pow((b + 0.055) / 1.055, 2.4);
+
+        // Calculate relative luminance
+        return 0.2126 * rsRGB + 0.7152 * gsRGB + 0.0722 * bsRGB;
+    }
+
+    /**
+     * Get contrasting text color (white or black) based on background
+     */
+    getContrastingColor(backgroundColor) {
+        const luminance = this.getLuminance(backgroundColor);
+        // Use white text on dark backgrounds (luminance < 0.5)
+        // Use black text on light backgrounds (luminance >= 0.5)
+        return luminance < 0.5 ? '#FFFFFF' : '#000000';
+    }
+
     // Main render function
     render() {
         this.clear();
@@ -148,15 +178,27 @@ export class Renderer {
 
         // Draw pin labels if zoomed in enough
         if (this.camera.zoom > 0.8) {
-            ctx.fillStyle = '#333333';
+            // Use contrasting color based on component background
+            const textColor = this.getContrastingColor(type.color);
+            ctx.fillStyle = textColor;
             ctx.font = `${Math.max(8, cellSize * 0.3)}px monospace`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
+
+            // Add text shadow for better readability
+            ctx.shadowColor = textColor === '#FFFFFF' ? '#000000' : '#FFFFFF';
+            ctx.shadowBlur = 2;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = 0;
 
             for (const pin of pins) {
                 const screen = this.camera.worldToScreen(pin.col, pin.row);
                 ctx.fillText(pin.label, screen.x, screen.y - cellSize * 0.4);
             }
+
+            // Reset shadow
+            ctx.shadowColor = 'transparent';
+            ctx.shadowBlur = 0;
         }
 
         // Draw component label
@@ -166,11 +208,24 @@ export class Renderer {
             const centerRow = (bounds.minRow + bounds.maxRow) / 2;
             const screen = this.camera.worldToScreen(centerCol, centerRow);
 
-            ctx.fillStyle = '#000000';
+            // Use contrasting color based on component background
+            const textColor = this.getContrastingColor(type.color);
+            ctx.fillStyle = textColor;
             ctx.font = `${Math.max(10, cellSize * 0.4)}px monospace`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
+
+            // Add text shadow for better readability
+            ctx.shadowColor = textColor === '#FFFFFF' ? '#000000' : '#FFFFFF';
+            ctx.shadowBlur = 3;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = 0;
+
             ctx.fillText(component.label, screen.x, screen.y);
+
+            // Reset shadow
+            ctx.shadowColor = 'transparent';
+            ctx.shadowBlur = 0;
         }
 
         // Draw selection indicator

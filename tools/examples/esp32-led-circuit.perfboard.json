@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "name": "ESP32 LED Control",
+  "cols": 50,
+  "rows": 35,
+  "components": [
+    {
+      "id": "component-1",
+      "typeId": "header-1x10",
+      "col": 15,
+      "row": 10,
+      "rotation": 0,
+      "label": "ESP32-L",
+      "value": "ESP32-DevKit Left"
+    },
+    {
+      "id": "component-2",
+      "typeId": "header-1x10",
+      "col": 16,
+      "row": 10,
+      "rotation": 0,
+      "label": "ESP32-R",
+      "value": "ESP32-DevKit Right"
+    },
+    {
+      "id": "component-3",
+      "typeId": "led",
+      "col": 32,
+      "row": 15,
+      "rotation": 0,
+      "label": "LED1",
+      "value": "Red LED"
+    },
+    {
+      "id": "component-4",
+      "typeId": "resistor-small",
+      "col": 32,
+      "row": 18,
+      "rotation": 90,
+      "label": "R1",
+      "value": "220Ω"
+    },
+    {
+      "id": "component-5",
+      "typeId": "capacitor-ceramic",
+      "col": 12,
+      "row": 12,
+      "rotation": 0,
+      "label": "C1",
+      "value": "0.1µF"
+    }
+  ],
+  "wires": [
+    {
+      "id": "wire-1",
+      "points": [
+        {
+          "col": 3,
+          "row": 0
+        },
+        {
+          "col": 3,
+          "row": 34
+        }
+      ],
+      "color": "#FF0000"
+    },
+    {
+      "id": "wire-2",
+      "points": [
+        {
+          "col": 46,
+          "row": 0
+        },
+        {
+          "col": 46,
+          "row": 34
+        }
+      ],
+      "color": "#000000"
+    },
+    {
+      "id": "wire-3",
+      "points": [
+        {
+          "col": 33,
+          "row": 15
+        },
+        {
+          "col": 32,
+          "row": 15
+        },
+        {
+          "col": 32,
+          "row": 18
+        }
+      ],
+      "color": "#0000FF"
+    },
+    {
+      "id": "wire-4",
+      "points": [
+        {
+          "col": 32,
+          "row": 20
+        },
+        {
+          "col": 46,
+          "row": 20
+        }
+      ],
+      "color": "#000000"
+    },
+    {
+      "id": "wire-5",
+      "points": [
+        {
+          "col": 15,
+          "row": 14
+        },
+        {
+          "col": 32,
+          "row": 14
+        },
+        {
+          "col": 32,
+          "row": 15
+        }
+      ],
+      "color": "#00FF00"
+    },
+    {
+      "id": "wire-6",
+      "points": [
+        {
+          "col": 15,
+          "row": 10
+        },
+        {
+          "col": 3,
+          "row": 10
+        }
+      ],
+      "color": "#FF0000"
+    },
+    {
+      "id": "wire-7",
+      "points": [
+        {
+          "col": 16,
+          "row": 10
+        },
+        {
+          "col": 46,
+          "row": 10
+        }
+      ],
+      "color": "#000000"
+    },
+    {
+      "id": "wire-8",
+      "points": [
+        {
+          "col": 12,
+          "row": 12
+        },
+        {
+          "col": 15,
+          "row": 12
+        },
+        {
+          "col": 15,
+          "row": 10
+        }
+      ],
+      "color": "#FF0000"
+    },
+    {
+      "id": "wire-9",
+      "points": [
+        {
+          "col": 13,
+          "row": 12
+        },
+        {
+          "col": 16,
+          "row": 12
+        },
+        {
+          "col": 16,
+          "row": 10
+        }
+      ],
+      "color": "#000000"
+    }
+  ]
+}

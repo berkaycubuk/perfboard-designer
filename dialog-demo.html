@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Board Dialog - Demo</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            padding: 40px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        .demo-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .demo-btn {
+            padding: 12px 24px;
+            background-color: #2196f3;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        .demo-btn:hover {
+            background-color: #1976d2;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 12px;
+            background-color: #f5f5f5;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        .description {
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <h1>🎨 New Board Dialog Demo</h1>
+
+        <div class="description">
+            <p><strong>This is a demonstration of the new custom dialog system.</strong></p>
+            <p>Features:</p>
+            <ul>
+                <li>✨ Professional, clean design</li>
+                <li>📏 4 predefined board sizes (Small, Medium, Large, Extra Large)</li>
+                <li>🎯 Custom size input with validation</li>
+                <li>⚡ Smooth animations</li>
+                <li>⌨️ Keyboard support (ESC to close)</li>
+                <li>🖱️ Click outside to dismiss</li>
+            </ul>
+        </div>
+
+        <button class="demo-btn" onclick="showNewBoardDialog()">
+            Open New Board Dialog
+        </button>
+
+        <button class="demo-btn" onclick="showConfirmDialog()">
+            Test Confirm Dialog
+        </button>
+
+        <button class="demo-btn" onclick="showAlertDialog()">
+            Test Alert Dialog
+        </button>
+
+        <button class="demo-btn" onclick="showPromptDialog()">
+            Test Prompt Dialog
+        </button>
+
+        <div id="result" class="result" style="display: none;"></div>
+    </div>
+
+    <script type="module">
+        import { Modal } from './js/ui/modal.js';
+        import { NewBoardDialog } from './js/ui/newBoardDialog.js';
+
+        window.showNewBoardDialog = async function() {
+            const result = await NewBoardDialog.show(60, 40);
+            showResult('New Board Dialog Result:', result);
+        };
+
+        window.showConfirmDialog = async function() {
+            const result = await Modal.confirm(
+                'Are you sure you want to proceed with this action?',
+                'Confirm Action'
+            );
+            showResult('Confirm Dialog Result:', result);
+        };
+
+        window.showAlertDialog = async function() {
+            await Modal.alert(
+                'This is a professional-looking alert message!',
+                'Information'
+            );
+            showResult('Alert Dialog', 'Dismissed');
+        };
+
+        window.showPromptDialog = async function() {
+            const result = await Modal.prompt(
+                'Enter your name:',
+                'John Doe',
+                'User Input'
+            );
+            showResult('Prompt Dialog Result:', result);
+        };
+
+        function showResult(label, value) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `<strong>${label}</strong><br>${JSON.stringify(value, null, 2)}`;
+        }
+    </script>
+</body>
+</html>
